@@ -1,0 +1,73 @@
+.chat-list {
+    .search {
+        display: flex;
+        align-items: center;
+        height: 8vh;
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+    }
+    .list-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1vh;
+        border-bottom: 1px solid #eee ;
+        &.active {
+            background: #eee;
+        }
+        .left {
+            margin-right: 10px;
+            img {
+                width: 40px;
+                height: 40px;
+                text-align: center;
+                border-radius: 5px;
+            }
+        }
+        .right {
+            width: 0;
+            flex: 1;
+            h4 {
+
+                display: flex;
+                justify-content: space-between;
+                .name {
+                    width: 60%;
+                    font-size: 2.2vh;
+                    font-weight: bold;
+                    color: #18191c;
+                    margin-bottom: 5px;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+                span {
+                    font-size: 1.8vh;
+                    font-weight: 300;
+                    color: #aaa;
+                }
+            }
+            .message {
+                height: 4vh;
+                font-size: 2.0vh;
+                color: #aaa;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+    }
+    .meeting-item {
+        width: 80%;
+        margin: 10px auto;
+        background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+}
+
+.chatting {
+    flex: 0;
+    height: 100%;
+    background: #f9f9f9;
+    border-radius: 0 10px 10px 0;
+    width: 100%;
+}

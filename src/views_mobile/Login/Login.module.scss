@@ -1,0 +1,62 @@
+.login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    // position: absolute;
+    // width: 70%;
+    // top: 100px;
+    // bottom: 100px;
+    // left: 0;
+    // right: 0;
+    // margin: 0 auto;
+    // border-radius: 20px;
+    // box-shadow: 2px 2px 2px 2px #aaa;
+    // overflow: hidden;
+
+    // .left {
+    //     // width: 50vw;
+    //     height: 100vh;
+    //     border-radius: 0 10px 10px 0;
+    //     // overflow: hidden;
+    // }
+    // @media screen and (max-width: 768px) {
+    //     .left {
+    //       display: none;
+    //     }
+    //   }
+    
+    .main {
+        background-image: url('../../assets/img/login-bg.jpg'); /* 将图片路径替换为实际图片文件的路径 */
+        background-size: cover; /* 背景图片是否拉伸 */
+        background-position: center; /* 背景图片居中 */
+        background-repeat: no-repeat; /* 背景图片不重复 */
+        background-attachment: fixed; /* 背景图片固定，不随滚动条滚动 */
+        height: 100vh; /* 高度为视口的100% */
+        // width: 100vw; /* 宽度为视口的100% */
+
+        flex:1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        // padding: 0 3em;
+        .logo {
+            font-size: 2.4em;
+            margin-Right: 0.2em;
+        }
+        .title {
+            margin-bottom: 4em;
+            text-align: center;
+            h2 {
+                font-size: 2.4em;
+                margin-bottom: 1em;
+                color: #ccc;
+            }
+            span {
+                font-size: 1.8em;
+                color: #ccc;
+            }
+        }
+    }
+}

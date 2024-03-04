@@ -1,0 +1,41 @@
+.tool-bar {
+    // display: flex;
+    // flex-direction: row;
+    // align-items: end;
+    justify-content: space-between;
+    padding: 30px 0 15px 0;
+    height: calc(100% - 45px);
+    .top {
+        img {
+            align-items: center;
+            width: 40px;
+            border-radius: 5px;
+        }
+    }
+    .tool-bar-item {
+        padding: 15px;
+        margin-top: 20px;
+        text-align: left;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .tool-bar-item.active {
+        background: #ccc;
+    }
+}
+
+.content {
+    cursor: pointer;
+    .icon-box {
+        height: 30px;
+        line-height: 30px;
+        border-radius: 5px;
+        padding: 2px 5px;
+        i {
+            margin-right: 8px;
+        }
+    }
+    .icon-box:hover {
+        background: #ccc;
+    }
+}

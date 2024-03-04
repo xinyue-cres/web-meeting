@@ -1,0 +1,42 @@
+.chat-panel{
+    .header {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        height: 56px;
+        line-height: 36px;
+        border-bottom: 1px solid #eee;
+        background-color: #fff;
+        .name {
+            flex: 1;
+        }
+        .config {
+            width: 50px;
+            cursor: pointer;
+        }
+    }
+    .content {
+        box-sizing: border-box;
+        padding: 20px;
+        height: calc(100vh - 56px - 173px);
+        overflow-y: auto;
+        .wrapper {
+            display: flex;
+            word-break: break-all;
+            .left {
+                width: 50%;
+            }
+            .right {
+                display: flex;
+                justify-content: flex-end;
+                flex: 1;
+            }
+        }
+    }
+    .bottom {
+        height: 172px;
+        background-color: #fff;
+        border-top: 2px solid #ddd;
+    }
+}

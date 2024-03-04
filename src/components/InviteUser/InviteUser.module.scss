@@ -1,0 +1,16 @@
+.invite-user {
+    display: flex;
+    margin-top: 15px;
+    .left {
+        width: 50%;
+        height: 60vh;
+        overflow-y: auto;
+    }
+    .right {
+        flex: 1;
+    }
+
+    ul {
+        list-style: none;
+    }
+}

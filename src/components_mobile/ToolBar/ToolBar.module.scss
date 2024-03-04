@@ -1,0 +1,54 @@
+.tool-bar {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    // padding: 0 0.5em;
+    // height: calc(100% - 45px);
+    .tool-bar-item {
+        display: flex;
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        text-align: left;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    .tool-bar-item.active {
+        background: #ccc;
+    }
+}
+.content {
+    cursor: pointer;
+    .icon-box {
+        height: 30px;
+        line-height: 30px;
+        border-radius: 5px;
+        padding: 2px 5px;
+        i {
+            margin-right: 8px;
+        }
+    }
+    .icon-box:hover {
+        background: #ccc;
+    }
+}
+.exit {
+    display: flex;
+    size-adjust: large;
+    align-items: center;
+    justify-content: center;
+    padding-top: 25vh;
+    // min-width: 2vw;
+    // height: 65%;
+}
+.iconsize {
+    margin: 12px 0;
+    display: flex;
+    font-size: 5vh;
+    color: #1D89F6;
+}
