@@ -1,14 +1,18 @@
 import React, { useState, type FC } from "react";
-import { Button, Input, Upload, UploadProps, message } from "antd";
+import { Button, Input, Dropdown, MenuProps, Upload, UploadProps, message } from "antd";
 import styles from "./ChatBox.module.scss";
 import { useAppDispatch } from "@/hooks/useRedux";
 import { userLoginAction } from "@/store/modules/user";
 import { useSelector } from "react-redux";
 import { GROUP_CHAT_TYPE, PRIVATE_CHAT_TYPE } from "@/constants";
-import { sendPrivateMsgSocket } from "@/utils/socket";
+import { BarChartOutlined, PlusCircleOutlined} from "@ant-design/icons";
 import { FileUpload } from "../FileUpload";
 import { sendMsg } from "@/utils/transfer";
 import AudioUpload from "../AudioUpload";
+import {
+  deleteMessageSocket,
+  sendPrivateMsgSocket,
+} from "../../utils/socket";
 const { TextArea } = Input;
 
 interface IProps {
@@ -51,15 +55,42 @@ const ChatBox: FC<IProps> = (props) => {
     }
     setChatInput("");
   };
+  
+  const handleDeleteChat = async( fromId, toId ) => {
+    await deleteMessageSocket(fromId, toId);
+    console.log("xxxxxxxxxxxxxx", toId);
+    // store.dispatch(setPrivateChatList([]));
+    // store.dispatch(setChatPageList([]));
+  };
+
+  const items: MenuProps["items"] = [
+    {
+      key: "0",
+      label: "清除所有聊天记录",
+      icon: <BarChartOutlined />,
+      onClick: () => handleDeleteChat( localStorage.getItem("userId"), currentChatInfo.senderInfo.userId ),
+    },
+  ];
 
   return (
     <div className={styles["chat-box"]}>
       <div className={styles["function-bar"]}>
-        <div className={styles.audio}>
-          <AudioUpload />
+        <div className={styles["left-bar"]}>
+          <div className={styles.audio}>
+            <AudioUpload />
+          </div>
+          <div className={styles.file}>
+            <FileUpload />
+          </div>
         </div>
-        <div className={styles.file}>
-          <FileUpload />
+        <div className={styles.items}>
+          <Dropdown
+            menu={{ items }}
+            placement="top"
+            trigger={["click"]}
+          >
+            <PlusCircleOutlined  />
+          </Dropdown>
         </div>
       </div>
       <TextArea

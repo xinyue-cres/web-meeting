@@ -31,8 +31,9 @@ export const initSocket = () => {
 };
 
 export const closeSocket = async () => {
-  await socket.disconnect();
-};
+  // await socket.disconnect();
+  socket.emit("log out");
+};//用户断开连接(点击退出按钮)
 
 export const registerEvent = () => {
   socket.on("connect", () => {
@@ -62,7 +63,9 @@ export const registerEvent = () => {
 
   socket.on("inviteMeeting", (args) => {
     const { msg, meetingName } = args;
-    store.dispatch(setCurrentMeeting({ meetingName, msg }));
+    setTimeout( () => {
+      store.dispatch(setCurrentMeeting({ meetingName, msg }));
+    },10*1000);
   });
 
   // 成功创建群聊
@@ -211,3 +214,10 @@ export const sendMergeFileSocket = async (
 
 export const sendGroupMsgSocket = () => {};
 export default socket;
+
+export const deleteMessageSocket = async (
+  fromId: string,
+  toId: string,
+) => {
+  return socket.emit("deleteMessage", fromId, toId);
+};

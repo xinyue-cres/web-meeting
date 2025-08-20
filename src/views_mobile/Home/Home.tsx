@@ -2,7 +2,7 @@ import React, { useState, type FC, useEffect, memo } from "react";
 import { SmileOutlined } from "@ant-design/icons";
 import { Modal, notification, Space, Button } from "antd";
 import { useSelector } from "react-redux";
-
+// import { isUserOnlineService } from "@/api/user";
 import styles from "./Home.module.scss";
 import ToolBar from "../../components_mobile/ToolBar/ToolBar";
 import ChatList from "../../components_mobile/ChatList/ChatList";
@@ -14,6 +14,10 @@ import { useAppDispatch } from "@/store";
 import { setShowMeeting } from "@/store/modules/setting";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getAllPublicKeyService } from "@/api/key";
+import { clearSetting } from "@/store/modules/setting";
+import { clearMessageList } from "@/store/modules/message";
+import { closeSocket } from "@/utils/socket";
+import { userLogoutService, userRegisterService } from "@/api/user";
 
 const Home: FC = memo(() => {
   const [chatInfo, setChatInfo] = useState({});
@@ -47,6 +51,7 @@ const Home: FC = memo(() => {
     );
     api.open({
       message: "收到一条会议邀请",
+      duration: 15,// 会议邀请持续时长
       description,
       btn,
       icon: <SmileOutlined style={{ color: "#108ee9" }} />,
@@ -60,6 +65,30 @@ const Home: FC = memo(() => {
   );
   const showChating = useSelector((state: any) => state.setting.showChating);
   const showMeeting = useSelector((state: any) => state.setting.showMeeting);
+
+  const nav = useNavigate();
+  let timeoutID; // 声明一个变量来存储 timeoutID
+
+  function resetTimeout() {
+    // 每次操作前清除之前的计时器
+    clearTimeout(timeoutID);
+    // 重新设置计时器
+    timeoutID = setTimeout(() => {
+      userLogoutService()
+      .then((res) => {
+        dispatch(clearMessageList());
+        dispatch(clearSetting());
+        closeSocket();
+      })
+      .finally(() => {
+        nav("/login");
+      });
+      console.log('5 min已经过去了!');
+    },  1000 * 60);
+  }
+  // 在每次需要重新计时的操作处调用 resetTimeout 函数
+
+
   // 进入首页后手动连接
   useEffect(() => {
     // 获取他人公钥信息
@@ -68,7 +97,9 @@ const Home: FC = memo(() => {
     });
     const socket = initSocket();
     return () => {
-      socket.disconnect();
+      // socket.disconnect();
+      // socket.emit("shutdown");
+      //关闭页面时将会自动发送disconnect
     };
   }, []);
 
@@ -78,6 +109,10 @@ const Home: FC = memo(() => {
       openNotification(currentMeeting.msg);
     }
   }, [currentMeeting]);
+
+  useEffect(() => {
+    resetTimeout();
+  }, []);
 
   // const nav = useNavigate();
   // useEffect(() => {
@@ -127,6 +162,7 @@ const Home: FC = memo(() => {
     </>
   );
 
+  //登录获得token就渲染Login页面
   return <div>{localStorage.getItem("token") && HomeContent}</div>;
 });
 export default Home;

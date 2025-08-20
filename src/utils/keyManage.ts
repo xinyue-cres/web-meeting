@@ -120,8 +120,8 @@ const unwrapKey = async (
 
 const encryptData = (msg, key, isSym: boolean, isFile: boolean = false) => {
   try {
-    if (isSym) {
-      if (isFile) {
+    if (isSym) { //是否要采用对称加密
+      if (isFile) { //是否为文件
         return sm4.encrypt(msg, key, { output: "array" });
       }
       return sm4.encrypt(msg, key);
@@ -175,10 +175,11 @@ export const prepareRegister = async (username: string, password: string) => {
   // } catch (e) {
   //   console.log(e);
   // }
+
   // 生成主密钥并用口令密钥加密
   const masterKey = crypto.getRandomValues(new Uint8Array(16));
   const { encryptedKey, iv } = await wrapKey(masterKey, watchwordKey);
-  // 16字节iv + 32字节主密钥密文
+  // 32字节主密钥密文 + 16字节iv
   const mkArrayBuffer = new Uint8Array(48);
   mkArrayBuffer.set(iv);
   mkArrayBuffer.set(new Uint8Array(encryptedKey), 16);
@@ -190,9 +191,9 @@ export const prepareRegister = async (username: string, password: string) => {
   const { encryptedKey: prikey, iv: iv1 } = await wrapKey(
     hexStr2ab(privateKey),
     watchwordKey,
-    iv
+    iv // 和主密钥公用一个iv
   );
-  // 和主密钥公用一个iv
+  
   const privateKeyStr = ab2hexStr(prikey);
   return {
     password: hashedPassword,
@@ -201,6 +202,7 @@ export const prepareRegister = async (username: string, password: string) => {
     publicKey,
   };
 };
+
 // 用户登录后生成口令密钥，并解密主密钥和私钥
 export const loginInitKey = async (username: string, password: string) => {
   const watchwordKey = await generateWatchwordKey(password);
@@ -208,14 +210,14 @@ export const loginInitKey = async (username: string, password: string) => {
     await crypto.subtle.exportKey("raw", watchwordKey)
   );
   console.log("watchwordKey", watchwordKeyStr);
-  localStorage.setItem("watchwordKey", watchwordKeyStr);
-  // 获取自身密钥信息
+  localStorage.setItem("watchwordKey", watchwordKeyStr);// 获取自身密钥信息
+  
   const {
     masterKey: mk,
     privateKey: prik,
     publicKey,
-  } = await getOwnerKeyService();
-  // 获取解密主密钥和私钥 mk为ArrayBuffer
+  } = await getOwnerKeyService();// 获取解密主密钥和私钥 mk为ArrayBuffer
+  
   try {
     const iv = hexStr2ab(mk.slice(0, 16 * 2));
     const masterKeyStr = mk.slice(32);
@@ -248,6 +250,7 @@ const getPublicKeyByUserId = (userId: string) => {
   if (publicInfo) return publicInfo.publicKey;
   return "";
 };
+
 // 生成一系列消息头 用于发送方和接收方加解密
 export const prepareMessage = (
   msg: any,
@@ -259,7 +262,7 @@ export const prepareMessage = (
   const msgKey = crypto.getRandomValues(new Uint8Array(16));
   // 主密钥加密文件密钥
   const masterKey = localStorage.getItem("masterKey");
-  const encryptedMsg = encryptData(msg, msgKey, true, isFile);
+  const encryptedMsg = encryptData(msg, msgKey, true, isFile);//消息本身使用sm4对称加密
   console.log("msg + normal_encryptedMsg", msg, encryptedMsg);
   // 注意需要将msgKey转为16进制字符串 否则加密结果会出错
   const enc_msgKey = encryptData(ab2hexStr(msgKey), masterKey, true);
@@ -291,28 +294,29 @@ export const prepareLargeFile = (
   const masterKey = localStorage.getItem("masterKey");
   const enc_msgKey = encryptData(ab2hexStr(msgKey), masterKey, true);
   const encryptedList: any[] = [];
-  chunkList.forEach((item) => {
-    const encryptedMsg = encryptData(
-      new Uint8Array(item.chunk),
-      msgKey,
-      true,
-      true
-    );
-    encryptedList.push(encryptedMsg);
-  });
-  // 发送方主密钥加密消息密钥 + 接收方公钥加密消息密钥
   const msgHeaders = [
     {
       userId: fromId,
       key: enc_msgKey,
     },
   ];
+
+  chunkList.forEach((item) => {
+    const encryptedMsg = encryptData(
+      new Uint8Array(item.chunk),
+      msgKey,
+      true,
+      true
+    );// 发送方主密钥加密消息密钥
+    encryptedList.push(encryptedMsg);
+  });
+  
   toIds.forEach((item) => {
     const publicKey = getPublicKeyByUserId(item);
     msgHeaders.push({
       userId: item,
       key: encryptData(ab2hexStr(msgKey), publicKey, false),
-    });
+    });// 接收方公钥加密消息密钥
   });
   return [encryptedList, msgHeaders];
 };
@@ -332,6 +336,7 @@ export const decryptMessage = (
   } else {
     msgHeader = msgHeaders?.find((item) => item.userId === toId);
   }
+
   if (msgHeader) {
     const key = msgHeader.key;
     let msgKey;

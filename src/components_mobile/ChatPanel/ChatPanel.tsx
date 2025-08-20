@@ -17,6 +17,9 @@ const ChatPanel: FC = memo(() => {
   const currentChatInfo = useSelector(
     (state: any) => state.message.currentChatInfo
   );
+
+//修改redux内部currentChatInfo的引用
+
   useEffect(() => {
     if (currentChatInfo?.senderInfo) {
       setPrivateDetail(currentChatInfo);

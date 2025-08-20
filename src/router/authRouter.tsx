@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { matchRoutes, useLocation, useNavigate } from "react-router-dom";
 import { routes } from "./index";
+import { loginInitKey } from "@/utils/keyManage";
 
 const AuthRoute = ({ children, auth }: any) => {
   const navigate = useNavigate();
@@ -17,7 +18,9 @@ const AuthRoute = ({ children, auth }: any) => {
     }
     // 这里判断条件是：token 存在并且是匹配到路由并且是已经登录的状态
     if (token) {
-      // 如果你已经登录了，但是你通过浏览器里直接访问login的话不允许直接跳转到login路由，必须通过logout来控制退出登录或者是token过期返回登录界面
+      // if (ItokenExpired(token).result = true) navigate("/login")
+
+      // 如果你已经登录，那么不允许你通过浏览器里直接访问login跳转到login路由，必须通过logout来控制退出登录或者是token过期返回登录界面
       if (location.pathname === "/" || location.pathname === "/login") {
         navigate("/home");
       } else {

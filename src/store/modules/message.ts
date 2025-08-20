@@ -11,13 +11,13 @@ import { message } from "antd";
 import { decryptMessage } from "@/utils/keyManage";
 
 interface MessageState {
-  // 用户页面展示的消息
+  // 聊天列表页面展示的消息
   chatPageList: any;
-  // 私聊消息
+  // 聊天消息页面的私聊消息
   privateChatList: any;
-  // 群聊消息
+  // 聊天消息页面的群聊消息
   groupChatList: any;
-  // 当前选中的聊天列表， 包含发送者/房间信息
+  // 当前选中的聊天列表， 包含发送者/房间信息 最新的一条消息
   currentChatInfo: any;
 }
 

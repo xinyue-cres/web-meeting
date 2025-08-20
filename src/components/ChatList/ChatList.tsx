@@ -43,7 +43,7 @@ const ChatList: FC = (props) => {
   //   // dispatch(getPrivateChatListAction()).unwrap;
   // }, []);
 
-  useEffect(() => {
+  useEffect(() => {//显示在聊天列表栏的最新消息
     // 选中某个聊天项执行
     if (currentChatIndex > 0) {
       getCurrentChatInfo(currentChatIndex);

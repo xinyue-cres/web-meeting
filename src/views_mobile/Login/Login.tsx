@@ -87,6 +87,8 @@ const Login: FC = memo(() => {
       </div>
     </div>
   );
+  
+  //没有登录获得token就渲染Login页面
   return <div>{!localStorage.getItem("token") && LoginContent}</div>;
 });
 

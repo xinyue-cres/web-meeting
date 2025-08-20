@@ -48,9 +48,6 @@ const ChatList: FC = (props) => {
     // 选中某个聊天项执行
     if (currentChatIndex > 0) {
       getCurrentChatInfo(currentChatIndex);
-
-
-
     }
   }, [currentChatIndex, privateChatList]);
 
@@ -63,7 +60,7 @@ const ChatList: FC = (props) => {
       // 私聊
       if (obj.userId) {
         const res = privateChatList.filter((item) => {
-          return item.senderInfo.userId === obj.userId;
+          return item.senderInfo.userId === obj.userId;//过滤出目标对象的私聊信息
         });
         // 之前有过聊天记录
         if (res.length) {

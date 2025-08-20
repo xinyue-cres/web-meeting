@@ -1,15 +1,22 @@
 import React, { useState, type FC } from "react";
-import { Button, Input, Upload, UploadProps, message } from "antd";
+import { Button, Input, Dropdown, MenuProps, Upload, UploadProps, message } from "antd";
 import styles from "./ChatBox.module.scss";
 import { useAppDispatch } from "@/hooks/useRedux";
 import { userLoginAction } from "@/store/modules/user";
 import { useSelector } from "react-redux";
 import { GROUP_CHAT_TYPE, PRIVATE_CHAT_TYPE } from "@/constants";
-import { sendPrivateMsgSocket } from "@/utils/socket";
 import { FileUpload } from "../FileUpload";
 import { sendMsg } from "@/utils/transfer";
 import AudioUpload from "../AudioUpload";
+import { BarChartOutlined, PlusCircleOutlined} from "@ant-design/icons";
+import { setPrivateChatList, setChatPageList} from "@/store/modules/message"
+import store from "@/store";
+import {
+  deleteMessageSocket,
+  sendPrivateMsgSocket,
+} from "../../utils/socket";
 const { TextArea } = Input;
+
 
 interface IProps {
   toId?: string;
@@ -20,6 +27,9 @@ const ChatBox: FC<IProps> = (props) => {
   const { updateMsgRecordList, toId } = props;
   const currentChatInfo = useSelector(
     (state: any) => state.message.currentChatInfo
+  );
+  const currentChatIndex = useSelector(
+    (state: any) => state.setting.currentChatIndex
   );
   // 0为私聊 1为群聊
   const chatType = currentChatInfo.senderInfo
@@ -52,14 +62,42 @@ const ChatBox: FC<IProps> = (props) => {
     setChatInput("");
   };
 
+  const handleDeleteChat = async ( fromId, toId ) => {
+    await deleteMessageSocket(fromId, toId);
+    // console.log("xxxxxxxxxxxxxx", toId);
+
+    // store.dispatch(setPrivateChatList([]));
+    // store.dispatch(setChatPageList([]));
+  };
+
+  const items: MenuProps["items"] = [
+    {
+      key: "0",
+      label: "清除所有聊天记录",
+      icon: <BarChartOutlined />,
+      onClick: () => handleDeleteChat( localStorage.getItem("userId"), currentChatInfo.senderInfo.userId ),
+    },
+  ];
+
   return (
     <div className={styles["chat-box"]}>
       <div className={styles["function-bar"]}>
-        <div className={styles.audio}>
-          <AudioUpload />
+        <div className={styles["left-bar"]}>
+          <div className={styles.audio}>
+            <AudioUpload />
+          </div>
+          <div className={styles.file}>
+            <FileUpload />
+          </div>
         </div>
-        <div className={styles.file}>
-          <FileUpload />
+        <div className={styles.items}>
+          <Dropdown
+            menu={{ items }}
+            placement="top"
+            trigger={["click"]}
+          >
+            <PlusCircleOutlined  />
+          </Dropdown>
         </div>
       </div>
       <TextArea

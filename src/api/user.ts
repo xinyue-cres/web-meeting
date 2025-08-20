@@ -29,6 +29,10 @@ export async function userLogoutService(): Promise<ResDataType> {
   return request.post("/user/logout") as ResDataType;
 }
 
+// export async function isUserOnlineService(): Promise<ResDataType> {
+//   return request.get("/user/online") as ResDataType;
+// }
+
 // 获取用户信息
 export async function getUserInfoService(): Promise<ResDataType> {
   const url = "/user/info";
